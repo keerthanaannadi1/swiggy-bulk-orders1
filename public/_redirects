@@ -1,0 +1,3 @@
+/api/*  https://swiggy-bulk-orders.onrender.com/api/:splat  200
+/auth/* https://swiggy-bulk-orders.onrender.com/auth/:splat 200
+/*      /index.html                                          200
