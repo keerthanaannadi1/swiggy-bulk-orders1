@@ -87,7 +87,7 @@ function useRestaurants(location) {
     if (signal && typeof signal.addEventListener === 'function') {
       fetchOptions.signal = signal
     }
-    const res = await fetch('/api/mcp/search-restaurants', fetchOptions)
+    const res = await fetch((import.meta.env.VITE_API_BASE || '') + '/api/mcp/search-restaurants', fetchOptions)
 
     // Read the body as text first so a parse failure tells us what we actually got
     const text = await res.text()
@@ -472,7 +472,7 @@ function RestaurantList({ restaurants, loading, loadingMore, error, isLive, tota
         <div className="bulk-rest-error bulk-rest-error--auth">
           <AlertCircle size={15} />
           <span>Swiggy account not connected. Showing demo restaurants.</span>
-          <a href="/auth/start" className="bulk-rest-error__retry" target="_blank" rel="noreferrer">Connect →</a>
+          <a href={`${import.meta.env.VITE_API_BASE || ''}/auth/start`} className="bulk-rest-error__retry" target="_blank" rel="noreferrer">Connect →</a>
         </div>
       )}
       {error === 'empty' && (

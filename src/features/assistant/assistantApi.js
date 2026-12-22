@@ -4,7 +4,9 @@
  * All backend calls are routed through Vite's proxy (/api → localhost:3001).
  */
 
-const API_BASE = '/api'
+// In production (Render Static Site), set VITE_API_BASE to the backend URL.
+// In local dev, Vite's proxy handles /api → localhost:3001 so the empty default works.
+const API_BASE = (import.meta.env.VITE_API_BASE || '') + '/api'
 
 /**
  * Send a natural-language query to the assistant.
@@ -44,7 +46,7 @@ export async function getAssistantStatus() {
  * Get current Swiggy auth status.
  */
 export async function getAuthStatus() {
-  const res = await fetch('/auth/status')
+  const res = await fetch((import.meta.env.VITE_API_BASE || '') + '/auth/status')
   const json = await res.json()
   return json.data
 }
